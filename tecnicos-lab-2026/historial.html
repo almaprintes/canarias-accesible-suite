@@ -568,14 +568,14 @@ let all = await ensureIds(await loadAll());
             write("Modelo: "+q.model+(q.plants?" · "+q.plants+" planta(s)":""));
             write("Modalidad: "+(q.byHours?"Por horas":"Tarifa fija 2026"));
             write(q.byHours?"Instalación: "+toN(d.horas_inst).toFixed(1).replace(".",",")+" h x2 = "+EUR(q.inst):"Instalación concertada: "+EUR(q.inst));
-            if(!q.byHours)write("Horas de instalación (informativas): "+toN(d.horas_inst).toFixed(1).replace(".",",")+" h x2");
-            write("Desplazamiento: "+toN(d.horas_despl).toFixed(1).replace(".",",")+" h x2 = "+EUR(q.costs.travel));
-            write("Kilómetros: "+toN(d.kms)+" = "+EUR(q.costs.km));
-            write("Almuerzo: "+EUR(q.costs.lunch));
-            write("Cena: "+EUR(q.costs.dinner));
-            write("Material: "+EUR(q.costs.material));
-            write("Furgón: "+EUR(q.costs.van));
-            write("Gastos adicionales: "+(q.charge?"incluidos":"registrados, no incluidos"));
+            // En tarifa fija, solo se exportan conceptos que forman parte de la base.
+            const showCost=(value)=>q.byHours||(q.charge&&toN(value)>0);
+            if(showCost(q.costs.travel))write("Desplazamiento: "+toN(d.horas_despl).toFixed(1).replace(".",",")+" h x2 = "+EUR(q.costs.travel));
+            if(showCost(q.costs.km))write("Kilómetros: "+toN(d.kms)+" = "+EUR(q.costs.km));
+            if(showCost(q.costs.lunch))write("Almuerzo: "+EUR(q.costs.lunch));
+            if(showCost(q.costs.dinner))write("Cena: "+EUR(q.costs.dinner));
+            if(showCost(q.costs.material))write("Material: "+EUR(q.costs.material));
+            if(showCost(q.costs.van))write("Furgón: "+EUR(q.costs.van));
             write("Base imponible: "+EUR(q.base));
             write("IGIC (7 %, simulación): "+EUR(q.igic));
             write("Total con IGIC: "+EUR(q.total));
@@ -670,6 +670,8 @@ let all = await ensureIds(await loadAll());
           for(const line of obsLines){if(y>278){doc.addPage();y=16;}doc.text(line,M,y);y+=4.6;}y+=4;
 
 const fotos = p.fotos || {};
+const fixedBilling = p.tipo === "instalacion" && p.facturacion && !p.facturacion.byHours;
+const exportCostPhoto = key => !fixedBilling || (p.facturacion.charge && Number(p.facturacion.costs?.[key]) > 0);
 
 const aImgsRaw =
   Array.isArray(fotos.almuerzo_blobs) ? fotos.almuerzo_blobs
@@ -702,13 +704,17 @@ const oImgsRaw =
           const mImgs = [];
           const oImgs = [];
 
-for (const u of aImgsRaw) { try { aImgs.push(await sourceToJpegDataUrl(u)); } catch (_) {} }
-for (const u of cImgsRaw) { try { cImgs.push(await sourceToJpegDataUrl(u)); } catch (_) {} }
-for (const u of tImgsRaw) { try { tImgs.push(await sourceToJpegDataUrl(u)); } catch (_) {} }
-for (const u of mImgsRaw) { try { mImgs.push(await sourceToJpegDataUrl(u)); } catch (_) {} }
+for (const u of (exportCostPhoto("lunch") ? aImgsRaw : [])) { try { aImgs.push(await sourceToJpegDataUrl(u)); } catch (_) {} }
+for (const u of (exportCostPhoto("dinner") ? cImgsRaw : [])) { try { cImgs.push(await sourceToJpegDataUrl(u)); } catch (_) {} }
+for (const u of (exportCostPhoto("material") ? tImgsRaw : [])) { try { tImgs.push(await sourceToJpegDataUrl(u)); } catch (_) {} }
+for (const u of (exportCostPhoto("material") ? mImgsRaw : [])) { try { mImgs.push(await sourceToJpegDataUrl(u)); } catch (_) {} }
 for (const u of oImgsRaw) { try { oImgs.push(await sourceToJpegDataUrl(u)); } catch (_) {} }
 
-          if ((aImgsRaw.length || cImgsRaw.length) || (p.tipo === "instalacion" && (aImgs.length || cImgs.length))) {
+          if (fixedBilling) {
+            y = await addPhotos(doc, y, `FOTOS · Almuerzo (${aImgs.length})`, aImgs);
+            y = await addPhotos(doc, y, `FOTOS · Cena (${cImgs.length})`, cImgs);
+            y = await addPhotos(doc, y, `FOTOS · Material (${tImgs.length})`, tImgs);
+          } else if ((aImgsRaw.length || cImgsRaw.length) || (p.tipo === "instalacion" && (aImgs.length || cImgs.length))) {
             y = await addPhotos(doc, y, `FOTOS · Almuerzo (${aImgs.length})`, aImgs);
             y = await addPhotos(doc, y, `FOTOS · Cena (${cImgs.length})`, cImgs);
           } else {

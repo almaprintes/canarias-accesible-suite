@@ -1,4 +1,4 @@
-const CACHE = "postventa-canarias-lab2026-v1";
+const CACHE = "postventa-canarias-lab2026-v2";
 
 /**
  * Precache SOLO rutas que existen en el ZIP.
