@@ -144,9 +144,9 @@
   }
 
   const routes = {
-    instalacion: "./instalacion.html",
-    reparacion: "./reparacion.html",
-    mantenimiento: "./mantenimiento.html",
+    instalacion: "./instalacion-v15.html",
+    reparacion: "./reparacion-v15.html",
+    mantenimiento: "./mantenimiento-v15.html",
   };
 
   btnContinuar.addEventListener("click", () => {

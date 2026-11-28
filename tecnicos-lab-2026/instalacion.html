@@ -11,9 +11,9 @@
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="./techs-config.js"></script>
 </head>
-<body><style>[hidden]{display:none!important}</style><div style="background:#fff2ce;color:#754600;text-align:center;font:700 13px system-ui;padding:9px 8px;">LAB 2026 · v1.4 · SOLO PRUEBAS · Usa datos ficticios</div>
+<body><style>[hidden]{display:none!important}</style><div style="background:#fff2ce;color:#754600;text-align:center;font:700 13px system-ui;padding:9px 8px;">LAB 2026 · v1.5 · SOLO PRUEBAS · Usa datos ficticios</div>
   <header class="topbar">
-<a class="back" href="./nuevo-parte.html" aria-label="Volver">←</a>
+<a class="back" href="./nuevo-parte-v15.html" aria-label="Volver">←</a>
     <h1>Instalación</h1>
   </header>
 
@@ -257,6 +257,7 @@
     <!-- Resumen -->
     <section class="card">
       <h2>Resumen</h2>
+      <p id="summaryInit" style="font-size:14px;color:#87530a">Cargando el cálculo de tarifas…</p>
       <div class="sumline" id="summaryModelRow" hidden><span>Modelo de salvaescaleras</span><strong id="summaryModel">—</strong></div>
       <div class="sumline" id="summaryPlantsRow" hidden><span>Número de plantas</span><strong id="summaryPlants">—</strong></div>
       <div class="sumline"><span id="summaryInstLabel">Instalación</span><strong id="sInst" aria-live="polite">—</strong></div>
@@ -279,7 +280,7 @@
 
     <section class="card">
 <div class="btnRow">
-  <button id="btnGuardar" class="btn-primary" type="button">GUARDAR</button>
+  <button id="btnGuardar" class="btn-primary" type="button" disabled>GUARDAR</button>
 </div>
 
       <p class="msg ok" id="ok" aria-live="polite"></p>
@@ -310,7 +311,7 @@
 
 <script type="module">
   import { saveParte } from "./db.js";
-  import { MODELOS, multi, hourly, calculate } from "./tarifas.js?v=5";
+  import { MODELOS, multi, hourly, calculate } from "./tarifas.js?v=6";
 
   // ------- Utilidades -------
   const EUR = (n) => new Intl.NumberFormat("es-ES", { style:"currency", currency:"EUR" }).format(n);
@@ -428,6 +429,7 @@ const btnDelObsPart = document.getElementById("btnDelObsPart");
     const tariffSnapshot=()=>calculate({model:modelEl.value,plants:Number(plantsEl.value),uplift:upliftEl.value,extras:extrasEl.checked,hours:clamp0(toNum(hInst.value)),travel:clamp0(toNum(hDespl.value)),km:clamp0(toNum(kms.value)),lunch:clamp0(toNum(almuerzo.value)),dinner:clamp0(toNum(cena.value)),material:clamp0(toNum(material.value)),van:furgonOn.checked});
     // El resumen se pinta directamente desde la misma instantánea que se guarda en el parte.
     const renderSummary = q => {
+      document.getElementById("summaryInit").hidden=true;
       const val=n=>n===null?"—":EUR(n);
       const fixed=!!q.model&&!q.byHours;
       document.getElementById("summaryModelRow").hidden=!q.model;
@@ -448,6 +450,7 @@ const btnDelObsPart = document.getElementById("btnDelObsPart");
       document.getElementById("base2026").textContent=val(q.base);
       document.getElementById("igic2026").textContent=val(q.igic);
       totalEl.textContent=val(q.total);
+      document.getElementById("btnGuardar").disabled=q.base===null;
     };
     const recalc = () => {
       const hi = clamp0(toNum(hInst.value));
@@ -963,7 +966,7 @@ obs_part_blobs: obsPartAll
         await new Promise(r => requestAnimationFrame(r));
         await new Promise(r => setTimeout(r, 50));
 
-        window.location.href = "./index.html";
+        window.location.href = "./inicio-v15.html";
       } catch (e) {
         console.error(e);
         err.textContent = "Error guardando en el teléfono.";

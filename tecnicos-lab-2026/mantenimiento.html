@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="./styles.css" />
 <script src="./techs-config.js"></script>
 </head>
-<body><div style="background:#fff2ce;color:#754600;text-align:center;font:700 13px system-ui;padding:9px 8px;">LAB 2026 · SOLO PRUEBAS · Usa datos ficticios</div>
+<body><div style="background:#fff2ce;color:#754600;text-align:center;font:700 13px system-ui;padding:9px 8px;">LAB 2026 · v1.5 · SOLO PRUEBAS · Usa datos ficticios</div>
   <header class="topbar">
-    <a class="back" href="./nuevo-parte.html" aria-label="Volver">←</a>
+    <a class="back" href="./nuevo-parte-v15.html" aria-label="Volver">←</a>
     <h1>Mantenimiento</h1>
   </header>
 
@@ -425,7 +425,7 @@ for (const f of obsFiles) {
         await new Promise(r => requestAnimationFrame(r));
         await new Promise(r => setTimeout(r, 50));
 
-        window.location.href = "./index.html";
+        window.location.href = "./inicio-v15.html";
       } catch (e) {
         console.error(e);
         err.textContent = "Error guardando en el teléfono (memoria llena o fallo iOS).";

@@ -1,4 +1,4 @@
-const CACHE = "postventa-canarias-lab2026-v5";
+const CACHE = "postventa-canarias-lab2026-v6";
 
 /**
  * Precache SOLO rutas que existen en el ZIP.
@@ -17,7 +17,14 @@ const ASSETS = [
   "./db.js",
   "./techs-config.js",
   "./tarifas.js",
-  "./tarifas.js?v=5",
+  "./tarifas.js?v=6",
+  "./inicio-v15.html",
+  "./nuevo-parte-v15.html",
+  "./instalacion-v15.html",
+  "./historial-v15.html",
+  "./reparacion-v15.html",
+  "./mantenimiento-v15.html",
+  "./app-v15.js",
   "./manifest.webmanifest",
 
   // Imágenes / iconos (existentes en el ZIP)
@@ -98,13 +105,13 @@ self.addEventListener("fetch", (event) => {
   // HTML / navegación: NETWORK FIRST (para ver cambios siempre)
   if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
     event.respondWith(
-      fetch(req)
+      fetch(req, {cache:"no-store"})
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((cache) => cache.put(req, copy));
           return res;
         })
-        .catch(() => caches.open(CACHE).then(c => c.match(req)).then((c) => c || caches.open(CACHE).then(cache => cache.match("./index.html"))))
+        .catch(() => caches.open(CACHE).then(c => c.match(req)).then((c) => c || caches.open(CACHE).then(cache => cache.match("./inicio-v15.html"))))
     );
     return;
   }
