@@ -11,7 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="./techs-config.js"></script>
 </head>
-<body><div style="background:#fff2ce;color:#754600;text-align:center;font:700 13px system-ui;padding:9px 8px;">LAB 2026 · SOLO PRUEBAS · Usa datos ficticios</div>
+<body><style>[hidden]{display:none!important}</style><div style="background:#fff2ce;color:#754600;text-align:center;font:700 13px system-ui;padding:9px 8px;">LAB 2026 · v1.2 · SOLO PRUEBAS · Usa datos ficticios</div>
   <header class="topbar">
 <a class="back" href="./nuevo-parte.html" aria-label="Volver">←</a>
     <h1>Instalación</h1>
@@ -59,7 +59,7 @@
       <div id="upliftBox" hidden><label for="upliftTax">UPLIFT · IGIC pendiente de confirmar</label><select id="upliftTax" style="width:100%;min-height:48px"><option value="pending">Selecciona supuesto de prueba</option><option value="excluded">1.500 € más IGIC</option><option value="included">1.500 € con IGIC</option></select></div>
       <p id="tarifaModo" style="font-weight:800;color:#0b5cff"></p>
       <p id="tarifaAviso" style="color:#87530a;font-size:14px" hidden></p>
-      <div id="extrasBox" hidden><label style="display:flex;align-items:center;gap:8px;font-size:15px"><input id="extrasOn" type="checkbox" style="width:22px;height:22px">Simular inclusión de desplazamiento, km, dietas, material y furgón</label><small>Por defecto se registran, pero no se añaden a la tarifa fija. Pendiente de confirmación comercial.</small></div>
+      <div id="extrasBox" hidden><label style="display:flex;align-items:center;gap:8px;font-size:15px"><input id="extrasOn" type="checkbox" style="width:22px;height:22px">Simular inclusión de desplazamiento, km, dietas y material</label><small>Por defecto se registran, pero no se añaden a la tarifa fija. Pendiente de confirmación comercial.</small></div>
     </section>
 
     <!-- Horas instalación -->
@@ -212,7 +212,7 @@
     </section>
 
     <!-- Furgón -->
-    <section class="card">
+    <section class="card" id="furgonCard">
       <div class="rowhead">
         <h2>Furgón</h2>
         <div class="rate">80,00 €</div>
@@ -259,7 +259,7 @@
       <div class="sumline"><span>Almuerzo</span><strong id="sAlmuerzo">0,00 €</strong></div>
       <div class="sumline"><span>Cena</span><strong id="sCena">0,00 €</strong></div>
       <div class="sumline"><span>Material</span><strong id="sMat">0,00 €</strong></div>
-      <div class="sumline"><span>Furgón</span><strong id="sFurgon">80,00 €</strong></div>
+      <div class="sumline" id="furgonSummary"><span>Furgón</span><strong id="sFurgon">80,00 €</strong></div>
 
       <div class="sumline" id="extrasSummary" hidden><span>Gastos adicionales registrados (no incluidos)</span><strong id="extrasAmount">0,00 €</strong></div>
       <div class="sumline"><span>Base imponible / total parte</span><strong id="base2026">—</strong></div>
@@ -304,7 +304,7 @@
 
 <script type="module">
   import { saveParte } from "./db.js";
-  import { MODELOS, multi, hourly, calculate } from "./tarifas.js";
+  import { MODELOS, multi, hourly, calculate } from "./tarifas.js?v=3";
 
   // ------- Utilidades -------
   const EUR = (n) => new Intl.NumberFormat("es-ES", { style:"currency", currency:"EUR" }).format(n);
@@ -430,7 +430,11 @@ const btnDelObsPart = document.getElementById("btnDelObsPart");
       const fu = furgonOn.checked ? FURGON : 0;
 
       const q=tariffSnapshot(),m=q.model;
-      document.getElementById("plantasBox").hidden=!multi(m);
+      document.getElementById("plantasBox").hidden=!m||q.byHours;
+      document.getElementById("furgonCard").hidden=!q.byHours;
+      document.getElementById("furgonSummary").hidden=!q.byHours;
+      furgonOn.disabled=!q.byHours;
+      for(const opt of plantasEl.options){const n=Number(opt.value);opt.textContent=n+" "+(n===1?"planta":"plantas")+(multi(m)&&n>4?" (provisional)":"");}
       document.getElementById("otroBox").hidden=m!=="Otros";
       document.getElementById("upliftBox").hidden=m!=="UPLIFT";
       document.getElementById("extrasBox").hidden=!m||q.byHours;
@@ -445,7 +449,7 @@ const btnDelObsPart = document.getElementById("btnDelObsPart");
       tDespl.textContent = EUR(b);
       tKm.textContent = EUR(c);
 
-      const tf = EUR(fu);
+      const tf = EUR(q.costs.van);
       tFurgon.textContent = tf;
 
       sInst.textContent = a===null?"—":EUR(a);
@@ -910,7 +914,7 @@ const obsPartAll = [...obsPartFototeca].slice(0, 1);
           almuerzo: toNum(almuerzo.value),
           cena: toNum(cena.value),
           material: toNum(material.value),
-          furgon: furgonOn.checked
+          furgon: billing.byHours && furgonOn.checked
         },
         totales: { total: tot, base: billing.base, igic: billing.igic, total_con_igic: billing.total },
         observaciones: document.getElementById("obs").value || "",

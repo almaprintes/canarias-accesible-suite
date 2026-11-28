@@ -11,7 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="./techs-config.js"></script>
 </head>
-<body><div style="background:#fff2ce;color:#754600;text-align:center;font:700 13px system-ui;padding:9px 8px;">LAB 2026 · SOLO PRUEBAS · Usa datos ficticios</div>
+<body><div style="background:#fff2ce;color:#754600;text-align:center;font:700 13px system-ui;padding:9px 8px;">LAB 2026 · v1.2 · SOLO PRUEBAS · Usa datos ficticios</div>
   <header class="topbar">
     <a class="back" href="./index.html" aria-label="Volver">←</a>
     <h1>Historial</h1>
@@ -64,6 +64,7 @@
 
 <script type="module">
 import { getPartes, saveParte, deleteParte } from "./db.js";
+import { normalizeFixedPart } from "./tarifas.js?v=3";
 
   const EUR = (n) => new Intl.NumberFormat("es-ES", { style:"currency", currency:"EUR" }).format(n);
 
@@ -94,7 +95,7 @@ import { getPartes, saveParte, deleteParte } from "./db.js";
     });
 
 const loadAll = async () => {
-  try { return await getPartes(); }
+  try { return (await getPartes()).map(normalizeFixedPart); }
   catch { return []; }
 };
 
@@ -272,6 +273,7 @@ let all = await ensureIds(await loadAll());
             <div style="margin-top:8px; color:var(--muted); font-weight:800;">
               <div>Fecha: <strong style="color:var(--text)">${esc(fecha)}</strong></div>
               <div>Técnicos: <strong style="color:var(--text)">${esc(techs)}</strong></div>
+              ${p.tipo==="instalacion"&&p.facturacion?`<div>Modelo: <strong style="color:var(--text)">${esc(p.facturacion.model)}</strong></div>${!p.facturacion.byHours?`<div>Plantas: <strong style="color:var(--text)">${esc(String(p.facturacion.plants??"No registrado"))}</strong></div>`:""}`:""}
               <div>Total: <strong style="color:var(--text)">${esc(EUR(tot))}</strong></div>
             </div>
 
@@ -565,7 +567,8 @@ let all = await ensureIds(await loadAll());
           if(p.tipo==="instalacion" && p.facturacion){
             const q=p.facturacion;
             const write=s=>{for(const line of doc.splitTextToSize(s,W)){if(y>275){doc.addPage();y=16;}doc.text(line,M,y);y+=5;}};
-            write("Modelo: "+q.model+(q.plants?" · "+q.plants+" planta(s)":""));
+            write("Modelo de salvaescaleras: "+q.model);
+            if(!q.byHours)write("Número de plantas: "+(q.plants??"No registrado en este parte antiguo"));
             write("Modalidad: "+(q.byHours?"Por horas":"Tarifa fija 2026"));
             write(q.byHours?"Instalación: "+toN(d.horas_inst).toFixed(1).replace(".",",")+" h x2 = "+EUR(q.inst):"Instalación concertada: "+EUR(q.inst));
             // En tarifa fija, solo se exportan conceptos que forman parte de la base.
@@ -575,7 +578,7 @@ let all = await ensureIds(await loadAll());
             if(showCost(q.costs.lunch))write("Almuerzo: "+EUR(q.costs.lunch));
             if(showCost(q.costs.dinner))write("Cena: "+EUR(q.costs.dinner));
             if(showCost(q.costs.material))write("Material: "+EUR(q.costs.material));
-            if(showCost(q.costs.van))write("Furgón: "+EUR(q.costs.van));
+            if(q.byHours)write("Furgón: "+EUR(q.costs.van));
             write("Base imponible: "+EUR(q.base));
             write("IGIC (7 %, simulación): "+EUR(q.igic));
             write("Total con IGIC: "+EUR(q.total));
