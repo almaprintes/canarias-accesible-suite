@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Gestión Postventa LAB</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="theme-color" content="#f97316">
+<link rel="manifest" href="./manifest.webmanifest">
+</head>
+<body><div style="background:#fff2ce;color:#754600;text-align:center;font-weight:800;padding:10px">GESTIÓN LAB · SOLO PRUEBAS · datos ficticios</div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">GP</div>
+      <div>
+        <div class="title">Gestión Postventa</div>
+        <div class="subtitle">Backoffice · Oliver</div>
+      </div>
+    </div>
+    <div class="status" id="status-pill">Listo</div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="dashboard" role="tab">Dashboard</button>
+    <button class="tab" data-tab="import" role="tab">Importar</button>
+    <button class="tab" data-tab="clients" role="tab">Clientes</button>
+    <button class="tab" data-tab="interventions" role="tab">Intervenciones</button>
+    <button class="tab" data-tab="reports">Informes</button>
+    <button class="tab" data-tab="export" role="tab">Exportar</button>
+    <button class="tab" data-tab="backup" role="tab">Backup</button>
+  </nav>
+
+  <main id="app" class="app" role="main"></main>
+
+  <footer class="footer">
+    <span id="footer-meta">—</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
