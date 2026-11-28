@@ -1,4 +1,4 @@
-const CACHE = "postventa-canarias-lab2026-v3";
+const CACHE = "postventa-canarias-lab2026-v4";
 
 /**
  * Precache SOLO rutas que existen en el ZIP.
@@ -17,7 +17,7 @@ const ASSETS = [
   "./db.js",
   "./techs-config.js",
   "./tarifas.js",
-  "./tarifas.js?v=3",
+  "./tarifas.js?v=4",
   "./manifest.webmanifest",
 
   // Imágenes / iconos (existentes en el ZIP)

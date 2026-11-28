@@ -11,7 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="./techs-config.js"></script>
 </head>
-<body><style>[hidden]{display:none!important}</style><div style="background:#fff2ce;color:#754600;text-align:center;font:700 13px system-ui;padding:9px 8px;">LAB 2026 · v1.2 · SOLO PRUEBAS · Usa datos ficticios</div>
+<body><style>[hidden]{display:none!important}</style><div style="background:#fff2ce;color:#754600;text-align:center;font:700 13px system-ui;padding:9px 8px;">LAB 2026 · v1.3 · SOLO PRUEBAS · Usa datos ficticios</div>
   <header class="topbar">
 <a class="back" href="./nuevo-parte.html" aria-label="Volver">←</a>
     <h1>Instalación</h1>
@@ -58,6 +58,11 @@
       <div id="otroBox" hidden><label for="otroModelo">Especificar modelo</label><input id="otroModelo" placeholder="Modelo de máquina"></div>
       <div id="upliftBox" hidden><label for="upliftTax">UPLIFT · IGIC pendiente de confirmar</label><select id="upliftTax" style="width:100%;min-height:48px"><option value="pending">Selecciona supuesto de prueba</option><option value="excluded">1.500 € más IGIC</option><option value="included">1.500 € con IGIC</option></select></div>
       <p id="tarifaModo" style="font-weight:800;color:#0b5cff"></p>
+      <div id="precioInstalacion" style="margin:12px 0;padding:14px;border:1px solid #b9d1ff;border-radius:14px;background:#f1f6ff;color:#183b80;">
+        <div id="precioTitulo" style="font-size:14px;font-weight:800">Precio de instalación (sin IGIC)</div>
+        <div id="precioBase" style="font-size:30px;font-weight:900;color:#0b5cff;margin:4px 0;line-height:1.2" aria-live="polite">—</div>
+        <div id="precioDetalle" style="font-size:14px;line-height:1.5">Selecciona un modelo de máquina.</div>
+      </div>
       <p id="tarifaAviso" style="color:#87530a;font-size:14px" hidden></p>
       <div id="extrasBox" hidden><label style="display:flex;align-items:center;gap:8px;font-size:15px"><input id="extrasOn" type="checkbox" style="width:22px;height:22px">Simular inclusión de desplazamiento, km, dietas y material</label><small>Por defecto se registran, pero no se añaden a la tarifa fija. Pendiente de confirmación comercial.</small></div>
     </section>
@@ -267,7 +272,7 @@
       <p style="font-size:13px">El cierre diario conserva el total sin IGIC, como la app actual; se muestra también el total con IGIC de esta instalación.</p>
       <div class="sumtotal">
         <span>TOTAL CON IGIC</span>
-        <strong id="total">80,00 €</strong>
+        <strong id="total">—</strong>
       </div>
     </section>
 
@@ -304,7 +309,7 @@
 
 <script type="module">
   import { saveParte } from "./db.js";
-  import { MODELOS, multi, hourly, calculate } from "./tarifas.js?v=3";
+  import { MODELOS, multi, hourly, calculate } from "./tarifas.js?v=4";
 
   // ------- Utilidades -------
   const EUR = (n) => new Intl.NumberFormat("es-ES", { style:"currency", currency:"EUR" }).format(n);
@@ -444,6 +449,10 @@ const btnDelObsPart = document.getElementById("btnDelObsPart");
       document.getElementById("instRate").textContent=q.byHours?"27,95 €/h ×2 técnicos":"Horas informativas · sin recargo";
       document.getElementById("instLabel").textContent=q.byHours?"Total instalación":"Tarifa fija";
       const a=q.inst,b=q.costs.travel,c=q.costs.km;
+      document.getElementById("precioTitulo").textContent=q.byHours?"Importe de montaje por horas (sin IGIC)":"Precio de instalación (sin IGIC)";
+      document.getElementById("precioBase").textContent=a===null?"—":EUR(a);
+      const taxInst=a===null?null:Math.round((a*.07+Number.EPSILON)*100)/100;
+      document.getElementById("precioDetalle").textContent=a===null?(!m?"Selecciona un modelo de máquina.":"Selecciona el tratamiento del IGIC de UPLIFT."):"IGIC (7 %): "+EUR(taxInst)+" · Con IGIC: "+EUR(Math.round((a+taxInst)*100)/100)+(multi(m)?" · "+q.plants+" "+(q.plants===1?"planta":"plantas"):"")+(q.provisional?" · Tarifa provisional":"");
 
       tInst.textContent = a===null?"—":EUR(a);
       tDespl.textContent = EUR(b);
@@ -467,7 +476,7 @@ const btnDelObsPart = document.getElementById("btnDelObsPart");
       totalEl.textContent=q.total===null?"—":EUR(q.total);
     };
 
-    [modelEl,plantsEl,upliftEl,extrasEl,otherEl].forEach(el=>el.addEventListener("change",recalc));
+    [modelEl,plantsEl,upliftEl,extrasEl,otherEl].forEach(el=>{el.addEventListener("change",recalc);el.addEventListener("input",recalc);});
     ["input","change"].forEach(evt => {
       hInst.addEventListener(evt, recalc);
       hDespl.addEventListener(evt, recalc);
