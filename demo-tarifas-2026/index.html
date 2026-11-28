@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>Canarias Accesible · Demo instalación</title><style>
 :root{--blue:#0b5cff;--ink:#18253b;--muted:#607086;--line:#dce4ef;--bg:#f3f6fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}header{background:var(--blue);color:white;padding:20px max(16px,calc((100% - 620px)/2));padding-top:max(20px,env(safe-area-inset-top));}header small{font-size:11px;letter-spacing:1.7px;font-weight:700;opacity:.9}h1{margin:5px 0 0;font-size:25px}main{max-width:652px;margin:auto;padding:14px 16px 34px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px #20385808}h2{font-size:17px;margin:0 0 12px}label,.label{display:block;font-weight:700;font-size:14px;margin:10px 0 6px}input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:11px;padding:12px;background:white;color:var(--ink);min-height:46px}textarea{resize:vertical}button,.attach{font:inherit;font-weight:650;color:var(--blue);border:1px solid var(--line);border-radius:11px;background:#f7faff;padding:11px 12px;cursor:pointer;min-height:44px;text-align:center}button:disabled{opacity:.45;cursor:default}button.active,.primary{background:var(--blue);border-color:var(--blue);color:white}.primary{width:100%;font-size:17px;padding:15px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.row h2{margin:0}.muted,small{color:var(--muted);font-size:13px}.rate{font-size:12px;color:var(--muted);text-align:right}.meta{font-size:14px;line-height:1.65}.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.floorgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.floorgrid button{padding:10px 4px}.mode{background:#eef4ff;border-radius:10px;padding:11px;margin-top:12px;font-size:14px;color:#1547a1}.warn{background:#fff7e7;color:#87530a;border-radius:10px;padding:10px;font-size:13px;margin-top:10px}.stepper{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;text-align:center;gap:8px;margin:15px 0 9px}.stepper strong{font-size:25px;font-variant-numeric:tabular-nums}.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.quick button{padding:8px 2px;font-size:13px}.line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 0;font-size:14px}.line strong{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.subtotal{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.total{border-top:1px solid var(--line);margin-top:8px;padding:14px 0 2px;font-size:17px;font-weight:700}.total strong{font-size:28px;color:var(--blue)}.attachments{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}.attachments label{margin:0}.attach{font-size:13px;position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}.attach input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.thumbs{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.thumbs img{width:70px;height:70px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}.check{display:flex;align-items:center;gap:10px;font-weight:600;line-height:1.4}.check input{width:21px;height:21px;accent-color:var(--blue)}.hidden,[hidden]{display:none!important}.notice{font-size:13px;line-height:1.5;margin:0 0 12px;color:var(--muted)}.status{font-size:14px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}.ok{color:#17653c}.error{color:#a12323}.subhead{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 2px}.saved{white-space:pre-wrap;background:#f3f6fb;padding:12px;border-radius:10px;font-size:13px;line-height:1.5} @media(max-width:350px){main{padding:10px}.card{padding:12px}.total strong{font-size:22px}}@media print{body{background:white}header{background:white;color:black;padding:0}main{max-width:none}.card{box-shadow:none;break-inside:avoid}button,.attachments,.notice{display:none!important}}
-</style></head><body><header><small>CANARIAS ACCESIBLE · TÉCNICOS</small><h1>Instalación</h1></header><main>
+</style><script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script></head><body><header><small>CANARIAS ACCESIBLE · TÉCNICOS</small><h1>Instalación</h1></header><main>
 <p class="notice"><b>DEMO INDEPENDIENTE · TARIFA 2026</b><br>Usa únicamente datos y fotografías ficticios o de prueba. Esta página es pública; los datos y fotos introducidos se guardan en tu navegador y no se envían a ninguna empresa ni modifican la app real. Los importes pendientes de confirmar son simulaciones.</p>
 <section class="card"><div class="meta"><b>Intervención:</b> Instalación<br><b>Técnicos:</b> 2</div><div class="cols"><div><label for="fecha">Fecha</label><input id="fecha" type="date" value="2026-11-28"></div><div><label for="cliente">ID Cliente</label><input id="cliente" value="DEMO" placeholder="ID cliente"></div></div><label for="tec1">Técnico 1</label><select id="tec1"></select><label for="tec2">Técnico 2</label><select id="tec2"></select></section>
 <section class="card"><h2>Modelo de máquina</h2><select id="modelo"><option value="">Selecciona…</option><option>260</option><option>EVEREST</option><option>600</option><option>320</option><option>VEGA</option><option>ANETO</option><option>VIT</option><option>UPLIFT</option><option>ARTIRAS</option><option>PHV</option><option>EV</option><option>TEIDES</option><option>Otros</option></select><div id="floorSection" hidden><label>Número de plantas</label><div class="floorgrid" id="floors"></div></div><div id="otherSection" hidden><label for="otherModel">Especificar modelo</label><input id="otherModel" placeholder="Nombre de la máquina"></div><div id="upliftSection" hidden><label for="upliftTax">Tratamiento de los 1.500 € (provisional)</label><select id="upliftTax"><option value="pending">Pendiente de confirmar</option><option value="excluded">1.500 € más IGIC</option><option value="included">1.500 € con IGIC</option></select></div><div class="mode" id="mode"></div><div class="warn" id="warning" hidden></div></section>
@@ -11,7 +11,7 @@
 <section class="card"><h2>Observaciones</h2><textarea id="obs" rows="4" placeholder="Escribe aquí si hay algo que anotar..."></textarea><div id="photo-obs"></div></section>
 <section class="card" id="extrasSection"><h2>Tratamiento de gastos · simulación</h2><p class="notice">Para tarifa fija, las horas de montaje nunca se vuelven a cobrar. Los demás conceptos quedan registrados. Su inclusión en la factura está pendiente de acordar.</p><label class="check"><input id="includeExtras" type="checkbox"> Simular la inclusión de gastos adicionales en la base (desplazamiento, km, dietas, material y furgón)</label></section>
 <section class="card"><h2>Resumen</h2><div id="summary"></div><div id="pendingSummary" class="warn" hidden></div><div class="line total"><span>TOTAL CON IGIC</span><strong id="grand">—</strong></div><p class="notice" style="margin:9px 0 0">El IGIC del 7 % se muestra a título de simulación. Los gastos adicionales se calculan según la configuración anterior; su tratamiento fiscal y comercial debe confirmarse.</p></section>
-<section class="card"><button class="primary" id="save" type="button">GUARDAR PARTE (DEMO)</button><p id="status" class="status" role="status" aria-live="polite"></p><div id="saved" hidden><h2>Último parte de prueba</h2><div class="saved" id="savedText"></div><div class="cols" style="margin-top:10px"><button id="download" type="button">Exportar JSON</button><button id="print" type="button">Imprimir / PDF</button></div></div></section>
+<section class="card"><button class="primary" id="save" type="button">GUARDAR PARTE (DEMO)</button><p id="status" class="status" role="status" aria-live="polite"></p><div id="saved" hidden><h2>Último parte de prueba</h2><div class="saved" id="savedText"></div><div class="cols" style="margin-top:10px"><button id="download" type="button">Exportar JSON</button><button id="print" type="button">📄 Cierre del día (PDF)</button></div><label for="pdfTech">Técnico del cierre</label><select id="pdfTech"></select><p class="notice" id="pdfCount"></p></div></section>
 </main><script>
 'use strict';const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'}),round=n=>Math.round((n+Number.EPSILON)*100)/100,num=id=>Math.max(0,Number($(id).value)||0);const techs=['JUAN PABLO CABRERA PEREZ','DAMASO ROLDAN PEREZ','PABLO ECHEDEY ESPINO ORTEGA','YISHAR ROMAN MEDINA'];for(const id of ['tec1','tec2']){const el=$(id);el.add(new Option('Selecciona…',''));techs.forEach(t=>el.add(new Option(t,t)));el.addEventListener('change',()=>{for(const [a,b] of [['tec1','tec2'],['tec2','tec1']])for(const op of $(a).options)op.disabled=!!op.value&&op.value===$(b).value;});}let floors=2,hi=0,hd=0,last=null;const photoData={almuerzo:[],cena:[],material:[],obs:[]};const fixed={'600':590,'320':950,'VEGA':800,'ANETO':1035,'VIT':860};const multi=m=>m==='260'||m==='EVEREST';const special=m=>['ARTIRAS','PHV','EV','TEIDES','Otros'].includes(m);const floorBox=$('floors');for(let n=1;n<=6;n++){let b=document.createElement('button');b.type='button';b.textContent=n+' '+(n===1?'planta':'plantas');b.addEventListener('click',()=>{floors=n;recalc()});floorBox.append(b)}
 function makeHours(id,title,rate){$(id).innerHTML=`<div class="row"><h2>${title}</h2><span class="rate" id="${id}Rate">${rate}</span></div><div class="stepper"><button type="button" data-d="-0.5">−0,5</button><strong id="${id}Value">0,0 h</strong><button type="button" data-d="0.5">+0,5</button></div><div class="quick">${[1,2,4,8].map(n=>`<button type="button" data-d="${n}">+${n}</button>`).join('')}<button type="button" data-d="reset">Reset</button></div><div class="line subtotal"><span id="${id}Label">Importe registrado</span><strong id="${id}Amount">0,00 €</strong></div>`;$(id).querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{let d=b.dataset.d;let v=id==='hourInst'?hi:hd;v=d==='reset'?0:Math.max(0,Math.round((v+Number(d))*2)/2);if(id==='hourInst')hi=v;else hd=v;recalc()}))}makeHours('hourInst','Horas de instalación','27,95 €/h × 2 técnicos');makeHours('hourTravel','Horas de desplazamiento','19,28 €/h × 2 técnicos');
@@ -21,5 +21,284 @@ for(const [key,title] of [['almuerzo','Almuerzo'],['cena','Cena'],['material','C
 function calc(){let m=$('modelo').value,sp=special(m),ut=$('upliftTax').value,inst=sp?round(hi*27.95*2):multi(m)?630+400*(floors-1):m==='UPLIFT'?(ut==='pending'?null:ut==='included'?round(1500/1.07):1500):fixed[m]??null;let extras={desplazamiento:round(hd*19.28*2),kilometros:round(num('kms')*.31),almuerzo:round(num('almuerzo')),cena:round(num('cena')),material:round(num('material')),furgon:$('van').checked?80:0};let extraTotal=round(Object.values(extras).reduce((a,b)=>a+b,0)),charge=sp||$('includeExtras').checked,base=inst===null?null:round(inst+(charge?extraTotal:0)),igic=base===null?null:round(base*.07),total=base===null?null:round(base+igic);return {m,sp,ut,inst,extras,extraTotal,charge,base,igic,total}}
 const line=(label,amount)=>{const div=document.createElement('div');div.className='line';const s=document.createElement('span');s.textContent=label;const b=document.createElement('strong');b.textContent=amount;div.append(s,b);return div};function recalc(){const c=calc();$('floorSection').hidden=!multi(c.m);$('otherSection').hidden=c.m!=='Otros';$('upliftSection').hidden=c.m!=='UPLIFT';$('extrasSection').hidden=!c.m||c.sp;[...floorBox.children].forEach((b,i)=>{b.classList.toggle('active',i+1===floors);b.setAttribute('aria-pressed',String(i+1===floors))});$('mode').textContent=!c.m?'Selecciona una máquina para calcular la tarifa.':c.sp?'Facturación por horas · sistema tradicional':'Tarifa fija 2026 · independiente de la isla y del carril';let w=multi(c.m)&&floors>4?'5 y 6 plantas: extrapolación de 400 € por planta, sin validación oficial.':c.m==='UPLIFT'?'El documento no aclara si los 1.500 € incluyen IGIC.':'';$('warning').hidden=!w;$('warning').textContent=w;$('hourInstRate').textContent=c.sp?'27,95 €/h × 2 técnicos':'Registro de tiempo · sin recargo en tarifa fija';$('hourInstValue').textContent=hi.toFixed(1).replace('.',',')+' h';$('hourTravelValue').textContent=hd.toFixed(1).replace('.',',')+' h';$('hourInstLabel').textContent=c.sp?'Total instalación':'Tarifa de instalación';$('hourInstAmount').textContent=c.inst===null?'—':fmt(c.inst);$('hourTravelAmount').textContent=fmt(c.extras.desplazamiento);$('kmAmount').textContent=fmt(c.extras.kilometros);$('vanAmount').textContent=fmt(c.extras.furgon);let s=$('summary');s.replaceChildren(line(c.sp?'Instalación por horas':'Instalación concertada',c.inst===null?'—':fmt(c.inst)));for(const [key,label] of Object.entries({desplazamiento:'Desplazamiento',kilometros:'Kilómetros',almuerzo:'Almuerzo',cena:'Cena',material:'Material',furgon:'Furgón'}))s.append(line(label,fmt(c.extras[key])));s.append(line(c.charge?'Gastos incluidos en base':'Gastos registrados (no incluidos)',fmt(c.extraTotal)));s.append(line('Base imponible',c.base===null?'—':fmt(c.base)),line('IGIC 7 %',c.igic===null?'—':fmt(c.igic)));$('grand').textContent=c.total===null?'—':fmt(c.total);$('pendingSummary').hidden=c.inst!==null;$('pendingSummary').textContent=!c.m?'Selecciona un modelo.':'Confirma el tratamiento del IGIC en el selector de UPLIFT para simular el importe.'}
 for(const el of document.querySelectorAll('input,select'))if(el.type!=='file')el.addEventListener('input',recalc);$('modelo').addEventListener('change',recalc);$('upliftTax').addEventListener('change',recalc);$('modelo').value='260';recalc();
-$('save').addEventListener('click',async()=>{const c=calc();const errors=[];if(!$('fecha').value)errors.push('fecha');if(!$('cliente').value.trim())errors.push('ID cliente');if(!$('tec1').value||!$('tec2').value||$('tec1').value===$('tec2').value)errors.push('dos técnicos distintos');if(!c.m)errors.push('modelo');if(c.m==='Otros'&&!$('otherModel').value.trim())errors.push('nombre del modelo');if(c.inst===null&&c.m)errors.push('tratamiento de IGIC');if(errors.length){$('status').className='status error';$('status').textContent='Completa: '+errors.join(', ')+'.';return}const p={demo:true,fecha:$('fecha').value,idCliente:$('cliente').value,tecnicos:[$('tec1').value,$('tec2').value],modelo:c.m==='Otros'?$('otherModel').value.trim():c.m,plantas:multi(c.m)?floors:null,tarifa:c.sp?'por horas':'fija 2026',provisional:multi(c.m)&&floors>4||c.m==='UPLIFT'||(!c.sp&&c.charge),horasInstalacion:hi,horasDesplazamiento:hd,kilometros:num('kms'),observaciones:$('obs').value,instalacion:c.inst,gastos:c.extras,gastosIncluidos:c.charge,base:c.base,igic:c.igic,total:c.total,fotos:{}};for(const [key,items] of Object.entries(photoData)){p.fotos[key]=await Promise.all(items.map(({file})=>new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve({nombre:file.name,datos:reader.result});reader.onerror=()=>resolve({nombre:file.name,error:'No se pudo leer la imagen'});reader.readAsDataURL(file)})))}last=p;let stored=false;try{localStorage.setItem('canarias_demo_ultimo_parte',JSON.stringify(p));stored=true}catch{}$('status').className='status ok';$('status').textContent=stored?'Parte de prueba guardado en este navegador. No se ha enviado.':'Parte de prueba preparado en memoria. Exporta el JSON para conservarlo. No se ha enviado.';$('saved').hidden=false;$('savedText').textContent=`${p.fecha} · Cliente ${p.idCliente}\n${p.tecnicos.join(' + ')}\n${p.modelo}${p.plantas?' · '+p.plantas+' plantas':''} · ${p.tarifa}\nMontaje: ${hi} h · Desplazamiento: ${hd} h\nBase: ${fmt(p.base)} · IGIC: ${fmt(p.igic)}\nTOTAL: ${fmt(p.total)}\nFotos: ${Object.values(p.fotos).flat().length}${p.provisional?'\nIMPORTE PROVISIONAL':''}`});$('download').addEventListener('click',()=>{if(!last)return;const url=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='parte-instalacion-demo.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});$('print').addEventListener('click',()=>window.print());
+$('save').addEventListener('click',async()=>{const c=calc();const errors=[];if(!$('fecha').value)errors.push('fecha');if(!$('cliente').value.trim())errors.push('ID cliente');if(!$('tec1').value||!$('tec2').value||$('tec1').value===$('tec2').value)errors.push('dos técnicos distintos');if(!c.m)errors.push('modelo');if(c.m==='Otros'&&!$('otherModel').value.trim())errors.push('nombre del modelo');if(c.inst===null&&c.m)errors.push('tratamiento de IGIC');if(errors.length){$('status').className='status error';$('status').textContent='Completa: '+errors.join(', ')+'.';return}const p={demo:true,fecha:$('fecha').value,idCliente:$('cliente').value,tecnicos:[$('tec1').value,$('tec2').value],modelo:c.m==='Otros'?$('otherModel').value.trim():c.m,plantas:multi(c.m)?floors:null,tarifa:c.sp?'por horas':'fija 2026',provisional:multi(c.m)&&floors>4||c.m==='UPLIFT'||(!c.sp&&c.charge),horasInstalacion:hi,horasDesplazamiento:hd,kilometros:num('kms'),observaciones:$('obs').value,instalacion:c.inst,gastos:c.extras,gastosIncluidos:c.charge,base:c.base,igic:c.igic,total:c.total,fotos:{}};for(const [key,items] of Object.entries(photoData)){p.fotos[key]=await Promise.all(items.map(({file})=>new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve({nombre:file.name,datos:reader.result});reader.onerror=()=>resolve({nombre:file.name,error:'No se pudo leer la imagen'});reader.readAsDataURL(file)})))}last=p;labParts.push(p);try{localStorage.setItem('canarias_lab_2026_partes_pdf',JSON.stringify(labParts));}catch(_){}syncClose();let stored=false;try{localStorage.setItem('canarias_demo_ultimo_parte',JSON.stringify(p));stored=true}catch{}$('status').className='status ok';$('status').textContent=stored?'Parte de prueba guardado en este navegador. No se ha enviado.':'Parte de prueba preparado en memoria. Exporta el JSON para conservarlo. No se ha enviado.';$('saved').hidden=false;$('savedText').textContent=`${p.fecha} · Cliente ${p.idCliente}\n${p.tecnicos.join(' + ')}\n${p.modelo}${p.plantas?' · '+p.plantas+' plantas':''} · ${p.tarifa}\nMontaje: ${hi} h · Desplazamiento: ${hd} h\nBase: ${fmt(p.base)} · IGIC: ${fmt(p.igic)}\nTOTAL: ${fmt(p.total)}\nFotos: ${Object.values(p.fotos).flat().length}${p.provisional?'\nIMPORTE PROVISIONAL':''}`});$('download').addEventListener('click',()=>{if(!last)return;const url=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='parte-instalacion-demo.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+const sourceToJpegDataUrl = (src) => new Promise((resolve, reject) => {
+  const img = new Image();
+  let objectUrl = null;
+
+  img.onload = () => {
+    try {
+      const MAX_W = 1400;
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+
+      if (w > MAX_W) {
+        h = Math.round(h * (MAX_W / w));
+        w = MAX_W;
+      }
+
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      resolve(c.toDataURL("image/jpeg", 0.85));
+    } catch (e) {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      reject(e);
+    }
+  };
+
+  img.onerror = (e) => {
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    reject(e);
+  };
+
+  if (src instanceof Blob) {
+    objectUrl = URL.createObjectURL(src);
+    img.src = objectUrl;
+  } else {
+    img.src = src;
+  }
+});
+
+    async function addPhotos(doc, y, title, images) {
+      const M = 14;
+      const W = 210 - M * 2;
+
+      if (!images || !images.length) return y;
+
+      if (y > 240) {
+        doc.addPage();
+        y = 16;
+      }
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.text(title, M, y);
+      y += 8;
+
+      const gap = 4;
+      const cellW = (W - gap * 2) / 3;
+      const cellH = 45;
+
+      const getImgSize = (dataUrl) => new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve({ w: img.naturalWidth || img.width, h: img.naturalHeight || img.height });
+        img.onerror = reject;
+        img.src = dataUrl;
+      });
+
+      let col = 0;
+      let x = M;
+      let startY = y;
+
+      for (let i = 0; i < images.length; i++) {
+        if (y + cellH > 285) {
+          doc.addPage();
+          y = 16;
+          startY = y;
+          col = 0;
+          x = M;
+        }
+
+        doc.setDrawColor(220);
+        doc.rect(x, y, cellW, cellH);
+
+        const pad = 2;
+        const maxW = cellW - pad * 2;
+        const maxH = cellH - pad * 2;
+
+        let iw = 1, ih = 1;
+        try {
+          const sz = await getImgSize(images[i]);
+          iw = sz.w; ih = sz.h;
+        } catch (_) {}
+
+        const scale = Math.min(maxW / iw, maxH / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+
+        const dx = x + (cellW - dw) / 2;
+        const dy = y + (cellH - dh) / 2;
+
+        doc.addImage(images[i], "JPEG", dx, dy, dw, dh);
+
+        col++;
+        if (col === 3) {
+          col = 0;
+          x = M;
+          y += (cellH + gap);
+          startY = y;
+        } else {
+          x = M + (cellW + gap) * col;
+        }
+      }
+
+      if (col !== 0) {
+        y = startY + cellH + gap;
+      }
+
+      return y;
+    }
+
+
+const EUR=fmt,partTechs=p=>p.lab.tecnicos,computeTotalFallback=p=>p.lab.total;
+let labParts=[];try{labParts=JSON.parse(localStorage.getItem("canarias_lab_2026_partes_pdf")||"[]");if(!Array.isArray(labParts))labParts=[];}catch(_){}
+function syncClose(){const old=$('pdfTech').value,list=last?.tecnicos||[];$('pdfTech').replaceChildren(...list.map(t=>new Option(t,t)));if(list.includes(old))$('pdfTech').value=old;$('pdfCount').textContent=last?labParts.filter(p=>p.fecha===last.fecha&&p.tecnicos.includes($('pdfTech').value)).length+" parte(s) para el cierre · "+last.fecha:"";}
+$('pdfTech').addEventListener('change',syncClose);
+async function pdfClose(){if(!last)return;const btn=$('print');btn.disabled=true;try{const tec=$('pdfTech').value,date=last.fecha;const parts=labParts.filter(p=>p.fecha===date&&p.tecnicos.includes(tec)).map(q=>({tipo:"instalacion",header:{idCliente:q.idCliente},totales:{total:q.total},observaciones:q.observaciones,lab:q}));if(!parts.length)throw Error("No hay partes para ese técnico y fecha.");
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: "mm", format: "a4" });
+
+        const M = 14;
+        const W = 210 - M * 2;
+        let y = 16;
+
+        // ===== PORTADA =====
+        const toN0 = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
+        const getPartTotal = (p) => {
+          const direct = toN0(p?.totales?.total);
+          if (direct > 0) return direct;
+          return toN0(computeTotalFallback(p));
+        };
+        const sumTotal = parts.reduce((acc, p) => acc + getPartTotal(p), 0);
+
+        async function loadAsDataURL(url) {
+          const res = await fetch(url, { cache: "force-cache" });
+          if (!res.ok) throw new Error("Logo no disponible");
+          const blob = await res.blob();
+          return await new Promise((resolve, reject) => {
+            const r = new FileReader();
+            r.onload = () => resolve(String(r.result));
+            r.onerror = reject;
+            r.readAsDataURL(blob);
+          });
+        }
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(28);
+        doc.text("CIERRE DEL DÍA", 105, y, { align: "center" });
+
+        try {
+          const logoDataUrl = await loadAsDataURL("../tecnicos/public/assets/img/logo-canarias-accesible-2.png");
+          const logoW = 70;
+          const logoH = 70;
+          const logoX = (210 - logoW) / 2;
+          const logoY = y + 10;
+          doc.addImage(logoDataUrl, "PNG", logoX, logoY, logoW, logoH);
+          y = logoY + logoH + 12;
+        } catch (_) {
+          y += 18;
+        }
+
+        doc.setFontSize(13);
+        doc.text(`Técnico: ${tec}`, M, y);
+
+        y += 8;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(12);
+        doc.text(`Fecha: ${date}`, M, y);
+
+        y += 8;
+        doc.text(`Nº de partes: ${parts.length}`, M, y);
+
+        y += 12;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(16);
+        doc.text(`TOTAL DEL DÍA: ${EUR(sumTotal)}`, M, y);
+
+        y += 8;
+        doc.setFontSize(10);
+        doc.text("DEMO LAB - NO VÁLIDO PARA FACTURACIÓN", M, y);
+        y += 8;
+        doc.setDrawColor(30);
+        doc.setLineWidth(0.5);
+        doc.line(M, y, 210 - M, y);
+
+        doc.addPage();
+        y = 16;
+
+        for (let i = 0; i < parts.length; i++) {
+          const p = parts[i];
+
+          if (i > 0) {
+            doc.addPage();
+            y = 16;
+          }
+
+          const tipo = (p.tipo || "—").toUpperCase();
+          const id = p.header?.idCliente || "—";
+          const techs = partTechs(p).join(" + ") || "—";
+
+          const tot = (typeof p?.totales?.total === "number")
+            ? p.totales.total
+            : computeTotalFallback(p);
+
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(12);
+          doc.text(`${i + 1}. ${tipo} · Cliente ${id}`, M, y);
+          y += 6;
+
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(10.5);
+
+          const nombreCliente = String(p?.header?.nombreCliente || "").trim();
+          if (nombreCliente) {
+            doc.text(`Nombre cliente: ${nombreCliente}`, M, y);
+            y += 6;
+          }
+
+          doc.text(`Técnicos en parte: ${techs}`, M, y);
+          y += 6;
+
+          const d = p?.datos || {};
+          const t = p?.tarifas || {};
+          const toN = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
+
+          const q = p.lab;
+          const write = (s) => {for(const line of doc.splitTextToSize(s,W)){if(y>278){doc.addPage();y=16;}doc.text(line,M,y);y+=5;}};
+          write("Modelo: "+q.modelo+(q.plantas?" · "+q.plantas+" planta(s)":""));
+          write("Modalidad: "+q.tarifa);
+          write(q.tarifa==="por horas"?"Instalación: "+q.horasInstalacion.toFixed(1).replace(".",",")+" h x2 = "+EUR(q.instalacion):"Instalación concertada: "+EUR(q.instalacion));
+          if(q.tarifa!=="por horas")write("Horas de instalación (informativas): "+q.horasInstalacion.toFixed(1).replace(".",",")+" h x2");
+          write("Desplazamiento: "+q.horasDesplazamiento.toFixed(1).replace(".",",")+" h x2 = "+EUR(q.gastos.desplazamiento));
+          write("Kilómetros: "+q.kilometros+" = "+EUR(q.gastos.kilometros));
+          write("Almuerzo: "+EUR(q.gastos.almuerzo));
+          write("Cena: "+EUR(q.gastos.cena));
+          write("Material: "+EUR(q.gastos.material));
+          write("Furgón: "+EUR(q.gastos.furgon));
+          write("Gastos adicionales: "+(q.gastosIncluidos?"incluidos en la base":"registrados, no incluidos en la base"));
+          write("Base imponible: "+EUR(q.base));
+          write("IGIC (7 %): "+EUR(q.igic));
+          if(q.provisional)write("IMPORTES PROVISIONALES - pendientes de validación");
+          if(y>268){doc.addPage();y=16;}
+          y += 2;
+          doc.setFont("helvetica", "bold");
+          doc.text(`Total parte: ${EUR(tot)}`, M, y);
+          y += 8;
+          doc.setFont("helvetica", "normal");
+
+          const obs = (p.observaciones || "").trim() || "—";
+          const obsLines = doc.splitTextToSize(`Obs: ${obs}`, W);
+          for(const obsLine of obsLines){if(y>278){doc.addPage();y=16;}doc.text(obsLine,M,y);y+=4.6;} y+=4;
+
+          for(const [key,label] of [["almuerzo","Almuerzo"],["cena","Cena"],["material","Material"],["obs","Parte cliente"]]){
+            const raw=q.fotos?.[key]||[],images=[];
+            for(const item of raw){try{if(item.datos)images.push(await sourceToJpegDataUrl(item.datos));}catch(_){}}
+            y=await addPhotos(doc,y,"FOTOS · "+label+" ("+images.length+")",images);
+            if(images.length!==raw.length){if(y>278){doc.addPage();y=16;}doc.setFontSize(10);doc.text("Aviso: alguna foto no se pudo incorporar.",M,y);y+=6;}
+          }
+        }
+
+const pdfBlob=doc.output("blob");const filename="LAB_Cierre_"+date+"_"+tec.replaceAll(" ","_")+".pdf";const file=new File([pdfBlob],filename,{type:"application/pdf"});let shared=false;
+if(navigator.share&&navigator.canShare){try{if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Cierre del día · LAB",text:"Parte de prueba, no válido para facturación."});shared=true;}}catch(e){if(e.name==="AbortError")return;}}
+if(!shared){const url=URL.createObjectURL(pdfBlob);const a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+$('status').textContent="PDF de prueba generado. No se ha marcado ningún parte real como enviado.";
+}catch(e){$('status').className="status error";$('status').textContent="ERROR PDF: "+e.message;}finally{btn.disabled=false;}}
+$('print').addEventListener('click',pdfClose);
+try{last=JSON.parse(localStorage.getItem("canarias_demo_ultimo_parte")||"null");}catch(_){}
+if(last){if(!labParts.length)labParts=[last];$('saved').hidden=false;$('savedText').textContent=last.fecha+" · Cliente "+last.idCliente+" · "+last.modelo+" · "+fmt(last.total);syncClose();}
+
 </script></body></html>
